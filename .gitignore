@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+apps/web/dist/
+apps/web/dist-demo/
+
+# Local private runtime data (never commit uploads, DBs, secrets, or weights)
+artifacts/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+.env
+.env.local
+staging/
+exports/
+models/*.gguf
+datasets/
+
+# Temp / Playwright output
+test-results/
+playwright-report/
+tmp/
+*.log

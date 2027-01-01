@@ -1,0 +1,84 @@
+/* Nodeveil design tokens — grounded in Blueprint/Nodeveil_Art_Direction.pdf */
+
+:root {
+  color-scheme: dark;
+
+  --bg-base: #0c1318;
+  --bg-surface: #121f27;
+  --bg-panel: #172831;
+  --bg-elevated: #1c313c;
+  --bg-hover: #213946;
+
+  --text-primary: #e9f0f2;
+  --text-secondary: #a5b7bf;
+  --text-muted: #7f949e;
+
+  --divider: #30434c;
+  --divider-subtle: #22343d;
+
+  --accent: #65d1c3;
+  --accent-ink: #081816;
+  --accent-soft: rgba(101, 209, 195, 0.14);
+  --calm: #88a9db;
+  --calm-soft: rgba(136, 169, 219, 0.14);
+
+  /* Amber strictly reserved for selected / analyst-reviewed risk */
+  --risk-amber: #f3c36b;
+  --risk-amber-soft: rgba(243, 195, 107, 0.14);
+  --risk-coral: #f2998e;
+  --risk-coral-soft: rgba(242, 153, 142, 0.14);
+  --unknown-slate: #b7c2cf;
+  --unknown-soft: rgba(183, 194, 207, 0.12);
+
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --rail-width: 224px;
+  --topbar-height: 60px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 140ms;
+  --t-panel: 260ms;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-base: #fafaf8;
+  --bg-surface: #f2f4f3;
+  --bg-panel: #ffffff;
+  --bg-elevated: #e8eeec;
+  --bg-hover: #dde5e3;
+
+  --text-primary: #101c22;
+  --text-secondary: #3c5059;
+  --text-muted: #566b74;
+
+  --divider: #c3d0d4;
+  --divider-subtle: #d9e2e5;
+
+  --accent: #0f766e;
+  --accent-ink: #fafaf8;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --calm: #2c558e;
+  --calm-soft: rgba(44, 85, 142, 0.1);
+
+  --risk-amber: #9a5b08;
+  --risk-amber-soft: rgba(154, 91, 8, 0.11);
+  --risk-coral: #a33228;
+  --risk-coral-soft: rgba(163, 50, 40, 0.11);
+  --unknown-slate: #4c5f6b;
+  --unknown-soft: rgba(76, 95, 107, 0.1);
+}
