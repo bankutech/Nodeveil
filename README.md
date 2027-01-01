@@ -1,5 +1,9 @@
 # Nodeveil
 
+**Live public demo:** [https://nodeveil-three.vercel.app](https://nodeveil-three.vercel.app)
+
+Offline synthetic replay; full analysis runtime runs locally.
+
 **Local intelligence. Traceable decisions.** A defensive, offline-first IoT-security observation and evidence-bound triage workbench built for Windows ARM64 (CPU-first, zero cloud telemetry).
 
 > **Scope notice:** Nodeveil performs read-only analysis of **authored synthetic fixtures** and **previously authorized connection metadata** (normalized CSV/JSONL or Zeek-compatible schema). It does **not** perform active scanning, packet capture, payload inspection, offensive actions, or remote network intervention.
