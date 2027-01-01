@@ -3,8 +3,8 @@ import { PublicChrome } from "./LandingPage";
 export function MethodPage({ theme, onToggleTheme }: { theme: "dark" | "light"; onToggleTheme: () => void }) {
   return (
     <PublicChrome theme={theme} onToggleTheme={onToggleTheme}>
-      <div className="container prose" style={{ paddingTop: "48px", paddingBottom: "48px" }}>
-        <h1 style={{ fontSize: "34px", marginBottom: "12px" }}>Methodology & Evidence Boundaries</h1>
+      <div className="container prose-shell prose">
+        <h1>Methodology & Evidence Boundaries</h1>
         <p>
           Nodeveil separates data lanes explicitly so benchmark research scores are never blended with operational monitoring or synthetic demonstrations.
         </p>

@@ -43,19 +43,44 @@ export default function App() {
     return window.localStorage.getItem("nodeveil-theme") === "light" ? "light" : "dark";
   });
 
+  const [motionPref, setMotionPref] = useState<"auto" | "static">(() => {
+    if (typeof window === "undefined") return "auto";
+    const stored = window.localStorage.getItem("nodeveil-motion");
+    if (stored === "static" || stored === "auto") return stored;
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "static"
+      : "auto";
+  });
+
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     window.localStorage.setItem("nodeveil-theme", theme);
   }, [theme]);
 
+  useEffect(() => {
+    document.documentElement.setAttribute("data-motion", motionPref);
+    window.localStorage.setItem("nodeveil-motion", motionPref);
+  }, [motionPref]);
+
   const onToggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
+  const onToggleMotion = () => setMotionPref((m) => (m === "auto" ? "static" : "auto"));
 
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<LandingPage theme={theme} onToggleTheme={onToggleTheme} />} />
+            <Route
+              path="/"
+              element={
+                <LandingPage
+                  theme={theme}
+                  onToggleTheme={onToggleTheme}
+                  motionPref={motionPref}
+                  onToggleMotion={onToggleMotion}
+                />
+              }
+            />
             <Route path="/demo" element={<DemoPage theme={theme} onToggleTheme={onToggleTheme} />} />
             <Route path="/method" element={<MethodPage theme={theme} onToggleTheme={onToggleTheme} />} />
             <Route path="/docs" element={<DocsPage theme={theme} onToggleTheme={onToggleTheme} />} />

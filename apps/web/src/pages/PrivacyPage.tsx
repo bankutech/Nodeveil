@@ -3,8 +3,8 @@ import { PublicChrome } from "./LandingPage";
 export function PrivacyPage({ theme, onToggleTheme }: { theme: "dark" | "light"; onToggleTheme: () => void }) {
   return (
     <PublicChrome theme={theme} onToggleTheme={onToggleTheme}>
-      <div className="container prose" style={{ paddingTop: "48px", paddingBottom: "48px" }}>
-        <h1 style={{ fontSize: "34px", marginBottom: "12px" }}>Privacy, Storage & Retention</h1>
+      <div className="container prose-shell prose">
+        <h1>Privacy, Storage & Retention</h1>
         <p>
           Nodeveil is built for authorized defensive analysis on a single trusted workstation. It sends zero telemetry and makes zero outbound network requests.
         </p>

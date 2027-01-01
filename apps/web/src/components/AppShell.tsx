@@ -1,6 +1,7 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { BrandMark } from "./BrandMark";
+import { IconClose, IconMenu, IconMoon, IconSun } from "./Icons";
 import { apiFetch } from "../lib/api";
 
 interface AppShellProps {
@@ -38,6 +39,15 @@ export function AppShell({
   const [navOpen, setNavOpen] = useState(false);
   const navigate = useNavigate();
 
+  useEffect(() => {
+    if (!navOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setNavOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [navOpen]);
+
   const handleSignOut = async () => {
     try {
       await apiFetch("/auth/session", { method: "DELETE" });
@@ -53,19 +63,25 @@ export function AppShell({
         Skip to main content
       </a>
 
+      <div
+        className={`rail-backdrop ${navOpen ? "is-open" : ""}`}
+        onClick={() => setNavOpen(false)}
+        aria-hidden="true"
+      />
+
       <aside className={`app-rail ${navOpen ? "is-open" : ""}`} aria-label="Workspace navigation">
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "4px 6px" }}>
-          <Link to="/" style={{ display: "inline-flex", alignItems: "center", gap: "8px", color: "var(--text-primary)", fontWeight: 600, letterSpacing: "0.06em", fontSize: "14px" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "2px 8px" }}>
+          <Link to="/" className="brand-link" onClick={() => setNavOpen(false)}>
             <BrandMark size={20} />
             <span>NODEVEIL</span>
           </Link>
           <button
             type="button"
-            className="btn btn-sm btn-ghost mobile-menu-btn"
+            className="btn btn-icon-only btn-ghost mobile-menu-btn"
             onClick={() => setNavOpen(false)}
             aria-label="Close navigation"
           >
-            ✕
+            <IconClose size={16} />
           </button>
         </div>
 
@@ -100,8 +116,8 @@ export function AppShell({
           )}
         </nav>
 
-        <div style={{ marginTop: "auto", padding: "12px", borderTop: "1px solid var(--divider-subtle)", fontSize: "12px", color: "var(--text-muted)" }}>
-          <div style={{ color: "var(--text-secondary)", fontWeight: 500, marginBottom: "4px" }}>
+        <div className="rail-foot">
+          <div style={{ color: "var(--text-secondary)", fontWeight: 500, marginBottom: "3px" }}>
             {demoMode ? "Static synthetic demo" : "Read-only observation"}
           </div>
           <div>No network probing or outbound telemetry.</div>
@@ -110,21 +126,20 @@ export function AppShell({
 
       <div className="app-main-wrap">
         <header className="app-topbar">
-          <div style={{ display: "flex", alignItems: "center", gap: "12px", minWidth: 0 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
             <button
               type="button"
-              className="btn btn-sm mobile-menu-btn"
+              className="btn btn-icon-only mobile-menu-btn"
               onClick={() => setNavOpen(true)}
               aria-label="Open navigation menu"
+              aria-expanded={navOpen}
             >
-              ☰
+              <IconMenu size={16} />
             </button>
-            <h1 style={{ margin: 0, fontSize: "17px", fontWeight: 600, letterSpacing: "-0.01em", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-              {title}
-            </h1>
+            <h1 className="app-topbar-title">{title}</h1>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
             {rightSlot}
             <button
               type="button"
@@ -132,7 +147,8 @@ export function AppShell({
               onClick={onToggleTheme}
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
             >
-              {theme === "dark" ? "Light" : "Dark"}
+              {theme === "dark" ? <IconSun size={13} /> : <IconMoon size={13} />}
+              <span>{theme === "dark" ? "Light" : "Dark"}</span>
             </button>
             {!demoMode && (
               <button type="button" className="btn btn-sm btn-ghost" onClick={handleSignOut}>
@@ -148,7 +164,7 @@ export function AppShell({
 
         <footer className="app-status-strip">
           <span>{scopeLabel}</span>
-          <span>Local storage · deterministic template explainer active</span>
+          <span>Local state · deterministic template explainer active</span>
         </footer>
       </div>
     </div>

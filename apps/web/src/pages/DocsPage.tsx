@@ -3,12 +3,12 @@ import { PublicChrome } from "./LandingPage";
 export function DocsPage({ theme, onToggleTheme }: { theme: "dark" | "light"; onToggleTheme: () => void }) {
   return (
     <PublicChrome theme={theme} onToggleTheme={onToggleTheme}>
-      <div className="container prose" style={{ paddingTop: "48px", paddingBottom: "48px" }}>
-        <h1 style={{ fontSize: "34px", marginBottom: "12px" }}>Documentation</h1>
+      <div className="container prose-shell prose">
+        <h1>Documentation</h1>
         <p>Run Nodeveil entirely offline on Windows ARM64 or WSL using Python 3.12 and Node 20+.</p>
 
         <h2>Quick start (local loopback)</h2>
-        <pre style={{ background: "var(--bg-surface)", border: "1px solid var(--divider-subtle)", padding: "14px", borderRadius: "6px", overflowX: "auto", fontFamily: "var(--font-mono)", fontSize: "13px" }}>
+        <pre className="code-block">
 {`# 1. Start local API + built UI on 127.0.0.1:8000
 .\\scripts\\start_local.ps1
 
@@ -20,7 +20,7 @@ export function DocsPage({ theme, onToggleTheme }: { theme: "dark" | "light"; on
         </pre>
 
         <h2>Supported normalized CSV/JSONL schema (v1)</h2>
-        <div className="table-wrap" style={{ marginTop: "12px" }}>
+        <div className="table-wrap" style={{ marginTop: "14px", border: "1px solid var(--divider-subtle)", borderRadius: "var(--radius-sm)" }}>
           <table className="data-table">
             <thead>
               <tr><th>Column</th><th>Type</th><th>Notes</th></tr>

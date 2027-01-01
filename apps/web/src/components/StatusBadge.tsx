@@ -2,9 +2,15 @@ interface StatusBadgeProps {
   tone: "amber" | "teal" | "blue" | "coral" | "slate";
   label: string;
   symbol?: "dot" | "diamond" | "check" | "warn" | "unknown";
+  variant?: "inline" | "subtle";
 }
 
-export function StatusBadge({ tone, label, symbol = "dot" }: StatusBadgeProps) {
+export function StatusBadge({
+  tone,
+  label,
+  symbol = "dot",
+  variant = "subtle",
+}: StatusBadgeProps) {
   const glyph =
     symbol === "diamond"
       ? "◆"
@@ -16,8 +22,8 @@ export function StatusBadge({ tone, label, symbol = "dot" }: StatusBadgeProps) {
             ? "?"
             : "●";
   return (
-    <span className={`status-badge badge-${tone}`}>
-      <span aria-hidden="true" style={{ fontSize: "10px", lineHeight: 1 }}>
+    <span className={`status-indicator status-${tone} ${variant === "inline" ? "is-inline" : ""}`}>
+      <span className="status-glyph" aria-hidden="true">
         {glyph}
       </span>
       <span>{label}</span>
