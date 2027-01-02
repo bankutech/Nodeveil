@@ -1,0 +1,17 @@
+flowchart TD
+    S([Start]) --> A{Synthetic replay or authorized metadata?}
+    A -- Synthetic --> B[Load bundled fixture replay]
+    A -- Authorized --> C[Validate metadata input]
+    C --> D{Format and consent accepted?}
+    D -- No --> E[Reject import]
+    E --> Z([End])
+    D -- Yes --> F[Store pseudonymized records]
+    F --> G[Score operational novelty separately from benchmark]
+    B --> H[Inspect replay and evidence]
+    G --> H
+    H --> I{Evidence sufficient for finding?}
+    I -- No --> J[Record abstention or uncertainty]
+    I -- Yes --> K[Open finding and human review]
+    K --> L[Group reviewed evidence into case]
+    J --> Z
+    L --> Z

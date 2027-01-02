@@ -24,16 +24,9 @@ Security alerts are difficult to trust when the underlying device, observation a
 
 ### System Architecture
 
-```mermaid
-flowchart TD
-    A["Authorized metadata or synthetic replay"] --> B
-    B["React workspace"] --> C
-    C["Local FastAPI"] --> D
-    D["Validation and pseudonymization"] --> E
-    E["SQLite event store"] --> F
-    F["Separated scoring lanes"] --> G
-    G["Evidence explanation and case review"]
-```
+![System Architecture](docs/portfolio-architecture.svg)
+
+[View Mermaid source](docs/portfolio-architecture.mmd)
 
 React interface → loopback FastAPI → input validation → SQLite event store → separate novelty/classification lanes → deterministic evidence narration → review and case export. The static synthetic build and private runtime are separate targets.
 
