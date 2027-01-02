@@ -24,6 +24,8 @@ Security alerts are difficult to trust when the underlying device, observation a
 
 ### System Architecture
 
+![System architecture diagram](docs/portfolio-architecture.svg)
+
 ```mermaid
 flowchart TD
     A["Authorized metadata or synthetic replay"] --> B
